@@ -155,6 +155,10 @@ void Leaders (){
     }
 }
 
+void pascal_trangle(){
+    
+}
+
 int main(){
     
     Leaders ();
