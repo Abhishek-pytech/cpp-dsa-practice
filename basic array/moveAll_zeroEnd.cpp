@@ -165,18 +165,20 @@ void Rotate_matrix(){
     int n=matrix.size();
     vector<vector<int>>ans(n,vector<int>(n,0));
 
-    for(int i=0;i<n;i++){
-        for(int j=0;j<n;j++){
-            ans[j][n-1-i]=matrix[i][j];
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n;j++){
+            swap(matrix[i][j],matrix[j][i]);
         }
     }
-    matrix=ans;
+    for(int i=0;i<n;i++){
+        reverse(matrix[i].begin(), matrix[i].end());
+    }
 
-    for(const auto& row : matrix){
-        for(int num : row){
-            cout << num << " ";
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            cout<<matrix[i][j]<<" ";
         }
-        cout << endl;
+        cout<<"\n";
     }
 
     
