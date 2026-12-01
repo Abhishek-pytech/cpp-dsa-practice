@@ -170,13 +170,16 @@ void Rotate_matrix(){
             ans[j][n-1-i]=matrix[i][j];
         }
     }
+    matrix=ans;
 
-    for(const auto& row : ans){
+    for(const auto& row : matrix){
         for(int num : row){
             cout << num << " ";
         }
-        cout << '\n';
+        cout << endl;
     }
+
+    
     
 }
 
