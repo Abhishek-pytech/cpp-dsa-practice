@@ -155,12 +155,33 @@ void Leaders (){
     }
 }
 
-void pascal_trangle(){
+void Rotate_matrix(){
+    
+    vector<vector<int>> matrix = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+    int n=matrix.size();
+    vector<vector<int>>ans(n,vector<int>(n,0));
+
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            ans[j][n-1-i]=matrix[i][j];
+        }
+    }
+
+    for(const auto& row : ans){
+        for(int num : row){
+            cout << num << " ";
+        }
+        cout << '\n';
+    }
     
 }
 
 int main(){
     
-    Leaders ();
+     Rotate_matrix();
     return 0;
 }
