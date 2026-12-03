@@ -202,10 +202,32 @@ vector<int> Two_sum(){
     return {};
 }
 
-int main(){
-    
-    for(int index : Two_sum()){
-        cout << index << " ";
+void Three_sum(){
+    int arr[]={2, -2, 0, 3, -3, 5};
+    int n=sizeof(arr)/sizeof(arr[0]);
+    set<vector<int>>st;
+    for(int i=0;i<n;i++){
+        for(int j=i+1;j<n;j++){
+            for(int k=j+1;k<n;k++){
+                if(arr[i]+arr[j]+arr[k]==0){
+                    vector<int> triplet={arr[i],arr[j],arr[k]};
+                    sort(triplet.begin(),triplet.end());
+                    st.insert(triplet);
+                }
+            }
+        }
     }
+
+    for(const vector<int>& triplet:st){
+        for(int num:triplet){
+            cout<<num<<" ";
+        }
+        cout<<"\n";
+    }
+}
+
+int main(){
+    Three_sum();
+    
     return 0;
 }
