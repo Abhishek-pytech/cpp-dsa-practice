@@ -187,7 +187,7 @@ void Rotate_matrix(){
 
 vector<int> Two_sum(){
     vector<int>ans;
-    int arr[]={1, 6, 2, 10, 3};
+    int arr[]={1,  2, 10,6, 3};
     int target=7;
     int n=sizeof(arr)/sizeof(arr[0]);
     for(int i=0;i<n;i++){
