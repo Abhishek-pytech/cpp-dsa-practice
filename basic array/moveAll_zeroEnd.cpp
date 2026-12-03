@@ -202,29 +202,34 @@ vector<int> Two_sum(){
     return {};
 }
 
-void Three_sum(){
-    int arr[]={2, -2, 0, 3, -3, 5};
-    int n=sizeof(arr)/sizeof(arr[0]);
+void Three_sum() {
+    int arr[] = {2, -2, 0, 3, -3, 5};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
     set<vector<int>> st;
-    for(int i=0;i<n;i++){
-        for(int j=i+1;j<n;j++){
-            for(int k=j+1;k<n;k++){
-                if(arr[i]+arr[j]+arr[j]==0){
-                    vector<int>temp={arr[i],arr[j],arr[j]};
-                    sort(temp.begin(),temp.end());
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            for (int k = j + 1; k < n; k++) {
+
+                if (arr[i] + arr[j] + arr[k] == 0) {
+
+                    vector<int> temp = {arr[i], arr[j], arr[k]};
+
+                    sort(temp.begin(), temp.end());
+
                     st.insert(temp);
                 }
             }
         }
     }
 
-    for(auto num: st){
-        for (int value : num){
+    for (auto num : st) {
+        for (int value : num) {
             cout << value << " ";
         }
         cout << "\n";
     }
-
 }
 
 int main(){
