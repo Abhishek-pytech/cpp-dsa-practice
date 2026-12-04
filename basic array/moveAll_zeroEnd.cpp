@@ -235,7 +235,7 @@ void Three_sum() {
 }
 
 void three_sum1(){
-    int arr[] = {2, -2, 0, -3, 5};
+    int arr[] = {2, -2, 0,1,2,3, -3, 5};
     int n = sizeof(arr) / sizeof(arr[0]);
     set<vector<int>>st;
     for(int i=0;i<n;i++){
