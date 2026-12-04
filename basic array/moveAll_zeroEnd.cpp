@@ -234,8 +234,39 @@ void Three_sum() {
     }
 }
 
+void three_sum1(){
+    int arr[] = {2, -2, 0, 3, -3, 5};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    set<vector<int>>st;
+    for(int i=0;i<n;i++){
+        set<int>hashset;
+        for(int j=i+1;j<n;j++){
+            int third=-(arr[i]+arr[j]);
+            if(hashset.find(third)!=hashset.end()){
+                vector<int>temp={arr[i],arr[j],third};
+                sort(temp.begin(),temp.end());
+                st.insert(temp);
+
+            }
+            hashset.insert(arr[j]);
+            
+        }
+    }
+
+    vector<vector<int>>ans(st.begin(),st.end());
+
+    for(auto num: ans){
+        for (int value : num) {
+            cout << value << " ";
+        }
+        cout << endl;
+    }
+
+
+}
+
 int main(){
-    Three_sum();
+     three_sum1();
     
     return 0;
 }
