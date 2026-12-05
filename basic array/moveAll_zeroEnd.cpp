@@ -282,8 +282,19 @@ void majority_seconsolution(){
     }
 }
 
+void sortArrof_0_1_2_s(){
+    int arr[]={1,0,2,1,0};
+    int n= sizeof(arr)/sizeof(arr[0]);
+    sort(arr, arr + n);
+
+    for(auto num:arr){
+        cout<<num<< " ";
+    }
+
+}
+
 int main(){
-    majority_seconsolution();
+    sortArrof_0_1_2_s();
     
     return 0;
 }
