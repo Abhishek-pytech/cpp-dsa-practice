@@ -319,8 +319,37 @@ void sortArrof_0_1_2_s(){
 
 }
 
+void DutchNational_flagalgo(){
+    int arr[]={1,0,2,1,0};
+    int n=sizeof(arr)/sizeof(arr[0]);
+    int low=0;
+    int mid=0;
+    int high=n-1;
+
+    while(mid<=high){
+        if(arr[mid]==0){
+            swap(arr[low],arr[mid]);
+            low++;
+            mid++;
+        }
+
+        else if(arr[mid]==1){
+            mid++;
+        }
+
+        else{
+            swap(arr[mid],arr[high]);
+            high--;
+        }
+    }
+
+    for(auto num:arr){
+        cout<<num<< " ";
+    }
+}
+
 int main(){
-    sortArrof_0_1_2_s();
+    DutchNational_flagalgo();
     
     return 0;
 }
