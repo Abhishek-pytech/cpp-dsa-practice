@@ -320,7 +320,7 @@ void sortArrof_0_1_2_s(){
 }
 
 void DutchNational_flagalgo(){
-    int arr[]={1,0,2,1,0};
+    int arr[]={1,0,2,2,0,1,1,1,0};
     int n=sizeof(arr)/sizeof(arr[0]);
     int low=0;
     int mid=0;
