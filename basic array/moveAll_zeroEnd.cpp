@@ -132,6 +132,7 @@ void majorityofelement(){
     
     
 }
+
 void Leaders (){
     int arr[]={9,8,6,1, 2, 7,8, 3, 1, 2};
     vector<int>ans;
@@ -265,8 +266,24 @@ void three_sum1(){
 
 }
 
+void majority_seconsolution(){
+    unordered_map<int,int>mpp;
+    int arr[]={7, 0, 0, 1, 7, 7, 2, 7, 7};
+    int n= sizeof(arr)/sizeof(arr[0]);
+
+    for(int  i=0;i<n;i++){
+        mpp[arr[i]]++;
+    }
+
+    for(auto num:mpp){
+        if(num.second>(n/2)){
+            cout<<num.first<<" ";
+        }
+    }
+}
+
 int main(){
-     three_sum1();
+    majority_seconsolution();
     
     return 0;
 }
