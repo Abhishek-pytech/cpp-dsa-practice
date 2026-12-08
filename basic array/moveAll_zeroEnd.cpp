@@ -360,8 +360,31 @@ void count_inversion(){
     }
     cout<<cnt;
 }
+
+
+void repeating_missing(){
+    int repeat=-1;
+    int missing=-1;
+    int arr[]={3, 5, 4, 1, 1};
+    int n=sizeof(arr)/sizeof(arr[0]);
+    for(int i=1;i<=n;i++){
+        int cnt=0;
+        for(int j=0;j<n;j++){
+            if(arr[j]==i){
+                cnt++;
+            }
+        }
+
+        if(cnt==2) repeat=i;
+        if(cnt==0) missing=i;
+
+
+        }
+    cout<< repeat;
+    cout<<missing;
+}
 int main(){
-    count_inversion();
+    repeating_missing();
     
     return 0;
 }
