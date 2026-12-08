@@ -363,8 +363,8 @@ void count_inversion(){
 
 
 void repeating_missing(){
-    int repeat=-1;
-    int missing=-1;
+    int repeat=INT_MIN;
+    int missing;
     int arr[]={3, 5, 4, 1};
     int n=sizeof(arr)/sizeof(arr[0]);
     for(int i=1;i<=n;i++){
