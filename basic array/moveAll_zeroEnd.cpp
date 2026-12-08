@@ -380,7 +380,7 @@ void repeating_missing(){
 
 
         }
-    cout<< repeat;
+    cout<< repeat<<" ";
     cout<<missing;
 }
 int main(){
