@@ -347,7 +347,7 @@ void DutchNational_flagalgo(){
         cout<<num<< " ";
     }
 }
-void count_iinversion(){
+void count_inversion(){
     int arr[]={2, 3, 7, 1, 3, 5};
     int n=sizeof(arr)/sizeof(arr[0]);
     int cnt=0;
@@ -361,7 +361,7 @@ void count_iinversion(){
     cout<<cnt;
 }
 int main(){
-    count_iinversion();
+    count_inversion();
     
     return 0;
 }
