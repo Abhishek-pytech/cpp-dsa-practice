@@ -385,7 +385,7 @@ void repeating_missing(){
 }
 
 void Maximum_Product_Subarray(){
-    int arr[]={4, 5, 3, 7, 1, 2};
+    int arr[]={4,  1, 2};
     int n=sizeof(arr)/sizeof(arr[0]);
     int maxi=INT_MIN;
     for(int i=0;i<n;i++){
