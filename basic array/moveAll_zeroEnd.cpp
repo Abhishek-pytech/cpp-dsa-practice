@@ -383,8 +383,23 @@ void repeating_missing(){
     cout<< repeat<<" ";
     cout<<missing;
 }
+
+void Maximum_Product_Subarray(){
+    int arr[]={4, 5, 3, 7, 1, 2};
+    int n=sizeof(arr)/sizeof(arr[0]);
+    int maxi=INT_MIN;
+    for(int i=0;i<n;i++){
+        int product=1;
+        for(int j=i;j<n;j++){
+            product*=arr[j];
+            maxi=max(maxi,product);
+        }
+    }
+
+    cout<<maxi;
+}
 int main(){
-    repeating_missing();
+    Maximum_Product_Subarray();
     
     return 0;
 }
