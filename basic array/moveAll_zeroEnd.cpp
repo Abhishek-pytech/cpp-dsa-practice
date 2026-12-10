@@ -398,8 +398,31 @@ void Maximum_Product_Subarray(){
 
     cout<<maxi;
 }
+ void Maximum_Product_Subarray_sufix_prefix(){
+    int arr[]={1, -2, 3,0, 4, -4, -3};
+    int n=sizeof(arr)/sizeof(arr[0]);
+    int maxi=INT_MIN;
+    int prefix=1;
+    int sufix=1;
+    for(int i=0;i<n;i++){
+        if(prefix==0){
+            prefix=1;
+        }
+        if(sufix==0){
+            sufix=1;
+        }
+
+        prefix*=arr[i];
+        sufix*=arr[n-i-1];
+
+        maxi=max(maxi,max(prefix,sufix));
+    }
+
+    cout<<maxi;
+
+ }
 int main(){
-    Maximum_Product_Subarray();
+    Maximum_Product_Subarray_sufix_prefix();
     
     return 0;
 }
