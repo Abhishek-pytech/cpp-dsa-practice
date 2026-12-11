@@ -399,7 +399,7 @@ void Maximum_Product_Subarray(){
     cout<<maxi;
 }
  void Maximum_Product_Subarray_sufix_prefix(){
-    int arr[]={1, -2, -4, -3};
+    int arr[]={1,  -4 };
     int n=sizeof(arr)/sizeof(arr[0]);
     int maxi=INT_MIN;
     int prefix=1;
