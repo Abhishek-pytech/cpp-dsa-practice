@@ -421,8 +421,61 @@ void Maximum_Product_Subarray(){
     cout<<maxi;
 
  }
+
+ void spiral_matrix(){
+    vector<vector<int>> matrix = {
+        {1, 2, 3, 4},
+        {5, 6, 7, 8},
+        {9, 10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    vector<int>ans;
+
+    int m=matrix.size();
+    int n=matrix[0].size();
+
+    int left=0; 
+    int top=0;
+    int right=m-1;
+    int bottom=n-1;
+
+    while(left<=right and top<=bottom){
+        for(int i=left;i<=right;i++){
+            ans.push_back(matrix[top][i]);
+
+        }
+        top++;
+
+        for(int i=top;i<=bottom;i++){
+            ans.push_back(matrix[i][right]);
+
+        }
+        right--;
+
+        if(top<=bottom){
+            for(int i=right;i>=left; i--){
+                ans.push_back(matrix[bottom][i]);
+            }
+            bottom--;
+        }
+
+        if(left<=right){
+            for(int  i=bottom;i>=top;i--){
+                ans.push_back(matrix[left][i]);
+                
+            }
+            left++;
+        }
+
+    }
+
+    for(auto it:ans){
+        cout<< it << " ";
+    }
+ }
 int main(){
-    Maximum_Product_Subarray_sufix_prefix();
+    spiral_matrix();
     
     return 0;
 }
