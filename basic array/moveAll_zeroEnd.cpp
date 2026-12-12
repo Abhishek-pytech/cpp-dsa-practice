@@ -422,7 +422,7 @@ void Maximum_Product_Subarray(){
 
  }
 
- void spiral_matrix(){
+ void spiral_matrix() {
     vector<vector<int>> matrix = {
         {1, 2, 3, 4},
         {5, 6, 7, 8},
@@ -430,50 +430,44 @@ void Maximum_Product_Subarray(){
         {13, 14, 15, 16}
     };
 
-    vector<int>ans;
+    vector<int> ans;
 
-    int m=matrix.size();
-    int n=matrix[0].size();
+    int m = matrix.size();
+    int n = matrix[0].size();
 
-    int left=0; 
-    int top=0;
-    int right=m-1;
-    int bottom=n-1;
+    int left = 0, top = 0;
+    int right = n - 1, bottom = m - 1;
 
-    while(left<=right and top<=bottom){
-        for(int i=left;i<=right;i++){
+    while (left <= right && top <= bottom) {
+
+        // Left to Right
+        for (int i = left; i <= right; i++)
             ans.push_back(matrix[top][i]);
-
-        }
         top++;
 
-        for(int i=top;i<=bottom;i++){
+        // Top to Bottom
+        for (int i = top; i <= bottom; i++)
             ans.push_back(matrix[i][right]);
-
-        }
         right--;
 
-        if(top<=bottom){
-            for(int i=right;i>=left; i--){
+        // Right to Left
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--)
                 ans.push_back(matrix[bottom][i]);
-            }
             bottom--;
         }
 
-        if(left<=right){
-            for(int  i=bottom;i>=top;i--){
-                ans.push_back(matrix[left][i]);
-                
-            }
+        // Bottom to Top
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--)
+                ans.push_back(matrix[i][left]);
             left++;
         }
-
     }
 
-    for(auto it:ans){
-        cout<< it << " ";
-    }
- }
+    for (auto it : ans)
+        cout << it << " "<< endl;
+}
 int main(){
     spiral_matrix();
     
