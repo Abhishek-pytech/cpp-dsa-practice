@@ -46,8 +46,28 @@ void Longest_subarray_with_sum_K(){
     }
     cout<<len;
 }
+
+
+void Longest_subarray_with_sum_0(){
+    int arr[]={15, -2, 2, -8, 1, 7, 10, 23};
+    int n=sizeof(arr)/sizeof(arr[0]);
+    int maxlen=0;
+    for(int i=0;i<n;i++){
+        int sum=0;
+        for(int j=i;j<n;j++){
+            sum+=arr[j];
+
+            if(sum==0){
+                maxlen=max(maxlen,j-i+1);
+            }
+        }
+        
+    }
+
+    cout<<maxlen;
+}
 int main(){
-    Longest_subarray_with_sum_K();
+    Longest_subarray_with_sum_0();
 
     return 0;
 
