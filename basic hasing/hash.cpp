@@ -49,7 +49,7 @@ void Longest_subarray_with_sum_K(){
 
 
 void Longest_subarray_with_sum_0(){
-    int arr[]={2,10,4};
+    int arr[]={-10,10};
     int n=sizeof(arr)/sizeof(arr[0]);
     int maxlen=0;
     for(int i=0;i<n;i++){
