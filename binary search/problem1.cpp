@@ -41,7 +41,7 @@ int recursive(int arr[],int n, int low, int high,int target){
     
 int main(){
     int arr[]={-1,0,3,5,12};
-    int target = 3;
+    int target = 1;
     int n=sizeof(arr)/sizeof(arr[0]);
     int low=0;
     int high=n-1;
