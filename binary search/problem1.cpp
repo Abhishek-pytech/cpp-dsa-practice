@@ -19,7 +19,7 @@ int iterative(int arr[], int n, int low, int high, int target){
     return -1;
 }
 int main(){
-    int arr[]={-1,0,3,5,9,12};
+    int arr[]={-1,0,3,5,12};
     int target = 9;
     int n=sizeof(arr)/sizeof(arr[0]);
     int low=0;
