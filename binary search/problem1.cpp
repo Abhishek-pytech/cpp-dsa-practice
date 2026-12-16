@@ -18,13 +18,33 @@ int iterative(int arr[], int n, int low, int high, int target){
 
     return -1;
 }
+
+
+int recursive(int arr[],int target, int n, int low, int high){
+    while(low<=high){
+        int mid=(low+high)/2;
+
+        if(arr[mid]==target){
+            return mid;
+        }
+        else if(target>arr[mid]){
+            return recursive(arr,n,mid+1,high,target);
+
+        }
+
+        else{
+            return recursive(arr,n, low, mid-1, target);
+        }
+    }
+    return -1;
+}
 int main(){
     int arr[]={-1,0,3,5,12};
     int target = -1;
     int n=sizeof(arr)/sizeof(arr[0]);
     int low=0;
     int high=n-1;
-    cout << iterative(arr, n, low, high, target);
+    cout << recursive(arr, n, low, high, target);
     
     return 0;
 }
