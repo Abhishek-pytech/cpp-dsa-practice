@@ -20,9 +20,11 @@ int iterative(int arr[], int n, int low, int high, int target){
 }
 
 
-int recursive(int arr[],int target, int n, int low, int high){
-    while(low<=high){
-        int mid=(low+high)/2;
+int recursive(int arr[],int n, int low, int high,int target){
+    if(low>high){
+        return -1;
+    }
+    int mid=(low+high)/2;
 
         if(arr[mid]==target){
             return mid;
@@ -36,11 +38,10 @@ int recursive(int arr[],int target, int n, int low, int high){
             return recursive(arr,n, low, mid-1, target);
         }
     }
-    return -1;
-}
+    
 int main(){
     int arr[]={-1,0,3,5,12};
-    int target = -1;
+    int target = 3;
     int n=sizeof(arr)/sizeof(arr[0]);
     int low=0;
     int high=n-1;
