@@ -41,7 +41,7 @@ int main(){
     int ans=n;
     int low=0;
     int high=n-1;
-    int target=29;
+    int target=9;
     cout<<upperBound(arr,n,ans,low,high,target);
     return 0;
 }
