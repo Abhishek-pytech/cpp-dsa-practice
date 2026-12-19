@@ -37,8 +37,7 @@ int upperBound(int arr[],int n,int ans,int low,int high, int target){
 }
 
 
-#include <bits/stdc++.h>
-using namespace std;
+
 
 int Searchin_rotatedsorted_array_I(int arr[], int n, int low, int high, int target) {
     while (low <= high) {
@@ -78,7 +77,7 @@ int main() {
 
     int low = 0;
     int high = n - 1;
-    int target = 1;
+    int target = 8;
 
     cout << Searchin_rotatedsorted_array_I(arr, n, low, high, target);
 
