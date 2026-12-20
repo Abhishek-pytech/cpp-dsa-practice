@@ -108,15 +108,30 @@ int Searchin_rotatedsorted_array_II(int arr[], int n, int low, int high , int k)
 
 }
 
+int Findouthowmanytimes_thearrayis_rotated(int arr[], int n, int low, int high , int k){
+
+    int mini=INT_MAX;
+    int index=-1;
+
+    for(int i=0;i<n;i++){
+        if(arr[i]<mini){
+            index=i;
+            mini=arr[i];
+        }
+    }
+    return index;
+
+}
+
 int main() {
-    int arr[] = {3, 5, 8, 15, 19};
+    int arr[] = {4, 5, 6, 7, 0, 1, 2, 3};
     int n = sizeof(arr) / sizeof(arr[0]);
 
     int low = 0;
     int high = n - 1;
     int k ;
 
-    cout << Searchin_rotatedsorted_array_II(arr, n, low, high, k);
+    cout <<Findouthowmanytimes_thearrayis_rotated (arr, n, low, high, k);
 
     return 0;
 }
