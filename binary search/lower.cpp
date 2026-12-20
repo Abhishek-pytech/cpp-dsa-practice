@@ -114,7 +114,7 @@ int main() {
 
     int low = 0;
     int high = n - 1;
-    int k = 8;
+    int k = -1;
 
     cout << Searchin_rotatedsorted_array_II(arr, n, low, high, k);
 
