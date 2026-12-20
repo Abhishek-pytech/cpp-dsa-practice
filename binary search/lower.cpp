@@ -124,7 +124,7 @@ int Findouthowmanytimes_thearrayis_rotated(int arr[], int n, int low, int high ,
 }
 
 int main() {
-    int arr[] = {4, 5, 6, 7, 0, 1, 2, 3};
+    int arr[] = {3, 4, 5, 1, 2};
     int n = sizeof(arr) / sizeof(arr[0]);
 
     int low = 0;
