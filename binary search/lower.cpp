@@ -123,15 +123,25 @@ int Findouthowmanytimes_thearrayis_rotated(int arr[], int n, int low, int high ,
 
 }
 
+int Findsquare_rootofa_number(int n){
+    int ans=1;
+    for(int i=1;i<=n;i++){
+        if(i*i<=n){
+            ans=i;
+        }
+        else{
+            break;
+        }
+    }
+
+    return ans;
+}
+
 int main() {
-    int arr[] = {3, 4, 5, 1, 2};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    
+    int n=36;
 
-    int low = 0;
-    int high = n - 1;
-    int k ;
-
-    cout <<Findouthowmanytimes_thearrayis_rotated (arr, n, low, high, k);
+    cout <<Findsquare_rootofa_number(n);
 
     return 0;
 }
