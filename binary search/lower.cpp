@@ -139,7 +139,7 @@ int Findsquare_rootofa_number(int n){
 
 int main() {
     
-    int n=28;
+    int n=89;
 
     cout <<Findsquare_rootofa_number(n);
 
