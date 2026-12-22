@@ -160,7 +160,7 @@ int Find_thesmallest_divisor(int arr[], int n, int limit) {
 int main() {
     int arr[] = {1, 2, 3, 4, 5};
     int n = sizeof(arr) / sizeof(arr[0]);
-    int limit = 8;
+    int limit ;
 
     cout << Find_thesmallest_divisor(arr, n, limit);
 
