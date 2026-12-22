@@ -137,11 +137,32 @@ int Findsquare_rootofa_number(int n){
     return ans;
 }
 
-int main() {
-    
-    int n=16;
+int Find_thesmallest_divisor(int arr[], int n, int limit) {
 
-    cout <<Findsquare_rootofa_number(n);
+    int maxi = *max_element(arr, arr + n);
+
+    for (int d = 1; d <= maxi; d++) {
+
+        int sum = 0;
+
+        for (int i = 0; i < n; i++) {
+            sum += ceil((double)arr[i] / d);
+        }
+
+        if (sum <= limit) {
+            return d;
+        }
+    }
+
+    return -1;
+}
+
+int main() {
+    int arr[] = {1, 2, 3, 4, 5};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    int limit = 8;
+
+    cout << Find_thesmallest_divisor(arr, n, limit);
 
     return 0;
 }
