@@ -157,13 +157,65 @@ int Find_thesmallest_divisor(int arr[], int n, int limit) {
     return -1;
 }
 
-int main() {
-    int arr[] = {1, 2, 3, 4, 5};
-    int n = sizeof(arr) / sizeof(arr[0]);
-    int limit ;
 
-    cout << Find_thesmallest_divisor(arr, n, limit);
+
+
+int possible(int n, vector<int>& nums, int day, int k, int m) {
+
+    int cnt = 0;
+    int NofB = 0;
+
+    for (int i = 0; i < n; i++) {
+
+        if (nums[i] <= day) {
+            cnt++;
+        }
+        else {
+            NofB += (cnt / k);
+            cnt = 0;
+        }
+    }
+
+    NofB += (cnt / k);
+
+    return NofB >= m;
+}
+
+int roseGarden(int n, vector<int>& nums, int k, int m) {
+
+    if (1LL * m * k > n) {
+        return -1;
+    }
+
+    int mini = INT_MAX;
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        mini = min(mini, nums[i]);
+        maxi = max(maxi, nums[i]);
+    }
+
+    for (int i = mini; i <= maxi; i++) {
+
+        if (possible(n, nums, i, k, m)) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int main() {
+
+    int n = 8;
+    vector<int> nums = {7, 7, 7, 7, 13, 11, 12, 7};
+
+    int m = 2;
+    int k = 3;
+
+    cout << roseGarden(n, nums, k, m);
 
     return 0;
 }
+
 
