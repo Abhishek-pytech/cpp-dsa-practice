@@ -211,7 +211,7 @@ int main() {
     vector<int> nums = {7, 7, 7, 7, 13, 11, 12, 7};
 
     int m = 2;
-    int k = 4;
+    int k ;
 
     cout << roseGarden(n, nums, k, m);
 
