@@ -205,17 +205,67 @@ int roseGarden(int n, vector<int>& nums, int k, int m) {
     return -1;
 }
 
+
+
+
+int CapacitytoShipPackagesWithinD_Days(vector<int> nums, int cap, int n) {
+
+    int days = 1;
+    int load = 0;
+
+    for (int i = 0; i < n; i++) {
+
+        if (load + nums[i] > cap) {
+            days++;
+            load = nums[i];
+        }
+        else {
+            load += nums[i];
+        }
+    }
+
+    return days;
+}
+
+int shipWithinDays(vector<int> nums, int days, int n) {
+
+    int maxi = *max_element(nums.begin(), nums.end());
+
+    int sum = accumulate(nums.begin(), nums.end(), 0);
+
+    int low = maxi;
+    int high = sum;
+
+    while (low <= high) {
+
+        int mid = low + (high - low) / 2;
+
+        int requiredDays =
+            CapacitytoShipPackagesWithinD_Days(nums, mid, n);
+
+        if (requiredDays <= days) {
+            high = mid - 1;
+        }
+        else {
+            low = mid + 1;
+        }
+    }
+
+    return low;
+}
+
 int main() {
 
-    int n = 8;
-    vector<int> nums = {7, 7, 7, 7, 13, 11, 12, 7};
+    int days = 8;
 
-    int m = 2;
-    int k ;
+    vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
-    cout << roseGarden(n, nums, k, m);
+    int n = nums.size();
+
+    cout << shipWithinDays(nums, days, n);
 
     return 0;
 }
+
 
 
