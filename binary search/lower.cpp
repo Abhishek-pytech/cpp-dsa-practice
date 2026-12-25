@@ -241,56 +241,56 @@ int shipWithinDays(vector<int> nums,int days){
     }
 
 }
-#include <bits/stdc++.h>
-using namespace std;
+int cntStudent(vector<int> nums, int pages){
 
-int cntStudent(vector<int>& nums, int pages) {
+    int n=nums.size();
 
-    int n = nums.size();
-    int student = 1;
-    int pagesStudent = 0;
+    int student=1;
+    int pagesStudent=0;
 
-    for (int i = 0; i < n; i++) {
-
-        if (pagesStudent + nums[i] <= pages) {
-            pagesStudent += nums[i];
+    for(int i=0;i<n;i++){
+        if(pagesStudent+nums[i]<=pages){
+            pagesStudent+=nums[i];
         }
-        else {
+
+        else{
             student++;
-            pagesStudent = nums[i];
+            pagesStudent=nums[i];
         }
     }
 
     return student;
+
 }
+int Book_Allocation_Problem(vector<int> nums,int m,int n){
 
-int Book_Allocation_Problem(vector<int>& nums, int m) {
 
-    int n = nums.size();
+    
+    
 
-    if (m > n) return -1;
+    int low=*max_element(nums.begin(),nums.end());
+    int high=accumulate(nums.begin(),nums.end(),0);
 
-    int low = *max_element(nums.begin(), nums.end());
-    int high = accumulate(nums.begin(), nums.end(), 0);
+    if (m>n) return -1;
 
-    for (int pages = low; pages <= high; pages++) {
-
-        int students = cntStudent(nums, pages);
-
-        if (students <= m) {
-            return pages;
+    for(int page=low;page<=high;page++){
+        if(cntStudent(nums, page)<=m){
+            return page;
         }
     }
 
-    return -1;
+
 }
 
 int main() {
 
-    vector<int> nums = {25, 46, 28, 49, 24};
-    int m = 6;
+    int m=2;
+    vector<int> nums = {12, 34, 67, 90};
+    int n=nums.size();
 
-    cout << Book_Allocation_Problem(nums, m);
+    
+
+    cout <<  Book_Allocation_Problem(nums,m,n);
 
     return 0;
 }
