@@ -288,7 +288,7 @@ int Book_Allocation_Problem(vector<int>& nums, int m) {
 int main() {
 
     vector<int> nums = {25, 46, 28, 49, 24};
-    int m = 4;
+    int m = 6;
 
     cout << Book_Allocation_Problem(nums, m);
 
