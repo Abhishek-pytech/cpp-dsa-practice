@@ -284,8 +284,8 @@ int Book_Allocation_Problem(vector<int> nums,int m,int n){
 
 int main() {
 
-    int m=2;
-    vector<int> nums = {12, 34, 67, 90};
+    int m=4;
+    vector<int> nums = {25, 46, 28, 49, 24};
     int n=nums.size();
 
     
