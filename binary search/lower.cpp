@@ -335,7 +335,7 @@ int Find_peak_element(vector<int>nums, int n){
 int main() {
 
     
-    vector<int>nums = {1, 2, 3, 4, 5, 6, 7, 8, 5, 1};
+    vector<int>nums = {1, 2, 3, 4, 5,   5, 1};
     int n = nums.size();
 
     cout << Find_peak_element(nums, n);
