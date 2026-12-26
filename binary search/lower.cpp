@@ -320,13 +320,25 @@ int Aggressive_Cows(vector<int>& nums, int k, int n) {
     return nums[n - 1] - nums[0];
 }
 
+int Find_peak_element(vector<int>nums, int n){
+
+    for(int i=0;i<n;i++){
+        if((i==0 || nums[i-1]<nums[i]) && ( i==n-1 || nums[i]> nums[i+1] )){
+            return i;
+        }
+    }
+
+    return -1;
+
+}
+
 int main() {
 
-    int k = 3;
-    vector<int> nums = {10, 1, 2, 7, 5};
+    
+    vector<int>nums = {10, 1, 2, 7, 5};
     int n = nums.size();
 
-    cout << Aggressive_Cows(nums, k, n);
+    cout << Find_peak_element(nums, n);
 
     return 0;
 }
