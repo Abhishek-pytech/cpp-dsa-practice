@@ -282,15 +282,51 @@ int Book_Allocation_Problem(vector<int> nums,int m,int n){
 
 }
 
+#include <bits/stdc++.h>
+using namespace std;
+
+bool canWeplace(vector<int>& nums, int dist, int k, int n) {
+    int cntcows = 1;
+    int last = nums[0];
+
+    for (int i = 1; i < n; i++) {
+
+        if (nums[i] - last >= dist) {
+            cntcows++;
+            last = nums[i];
+        }
+
+        if (cntcows >= k) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+int Aggressive_Cows(vector<int>& nums, int k, int n) {
+
+    sort(nums.begin(), nums.end());
+
+    for (int i = 1; i <= nums[n - 1] - nums[0]; i++) {
+
+        if (canWeplace(nums, i, k, n) == true) {
+            continue;
+        }
+
+        return i - 1;
+    }
+
+    return nums[n - 1] - nums[0];
+}
+
 int main() {
 
-    int m=4;
-    vector<int> nums = {25, 46, 28, 49, 24};
-    int n=nums.size();
+    int k = 4;
+    vector<int> nums = {0, 3, 4, 7, 10, 9};
+    int n = nums.size();
 
-    
-
-    cout <<  Book_Allocation_Problem(nums,m,n);
+    cout << Aggressive_Cows(nums, k, n);
 
     return 0;
 }
