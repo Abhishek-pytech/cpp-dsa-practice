@@ -322,8 +322,8 @@ int Aggressive_Cows(vector<int>& nums, int k, int n) {
 
 int main() {
 
-    int k = 4;
-    vector<int> nums = {0, 3, 4, 7, 10, 9};
+    int k = 3;
+    vector<int> nums = {10, 1, 2, 7, 5};
     int n = nums.size();
 
     cout << Aggressive_Cows(nums, k, n);
