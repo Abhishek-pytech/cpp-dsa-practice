@@ -379,7 +379,7 @@ int partition(vector<int> &nums, int sum){
 int main() {
 
     int k=3;
-    vector<int>nums = {1, 2, 3, 4, 5};
+    vector<int>nums = {3,5,1};
     int n = nums.size();
 
     cout <<largestSubarraySumMinimized(nums, k);
