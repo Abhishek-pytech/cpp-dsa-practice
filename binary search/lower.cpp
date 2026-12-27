@@ -331,14 +331,58 @@ int Find_peak_element(vector<int>nums, int n){
     return -1;
 
 }
+int partition(vector<int> &nums, int sum){
+        int n=nums.size();
+
+        int parttitions=1;
+        int subsum=0;
+
+        for(int i=0;i<n;i++){
+
+            if(subsum+nums[i]<=sum){
+                subsum+=nums[i];
+            }
+            else{
+                parttitions++;
+                subsum=nums[i];
+            }
+
+        }
+
+        return parttitions;
+
+
+    }
+    int largestSubarraySumMinimized(vector<int> &nums, int k) {
+        
+
+        int low=*max_element(nums.begin(),nums.end());
+        int high=accumulate(nums.begin(),nums.end(),0);
+
+        while(low<=high){
+            int mid=(low+high)/2;
+
+            if(partition(nums,mid) > k){
+                low=mid+1;
+
+            }
+            else{
+                high=mid-1;
+            }
+        }
+
+        return low;
+
+
+}
 
 int main() {
 
-    
-    vector<int>nums = {1, 2, 3, 4, 5, 6, 7,  5, 1};
+    int k=3;
+    vector<int>nums = {1, 2, 3, 4, 5};
     int n = nums.size();
 
-    cout << Find_peak_element(nums, n);
+    cout <<largestSubarraySumMinimized(nums, k);
 
     return 0;
 }
