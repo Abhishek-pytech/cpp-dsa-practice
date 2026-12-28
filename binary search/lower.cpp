@@ -376,13 +376,36 @@ int partition(vector<int> &nums, int sum){
 
 }
 
+int Findrow_with_maximum_1s(vector<vector<int>>mat, int n, int m){
+
+    int ind=-1;
+    int max_ind=-1;
+
+    for(int i=0;i<n;i++){
+        int cnt=0;
+        for(int j=0;j<m;j++){
+            cnt+=mat[i][j];
+        }
+
+        if(cnt>max_ind){
+            max_ind=cnt;
+            ind=i;
+        }
+    }
+
+    return ind;
+
+
+}
+
 int main() {
 
-    int k=3;
-    vector<int>nums = {3,5,1};
-    int n = nums.size();
+    
+    vector<vector<int>> mat= {{1, 1, 1}, {0, 0, 1}, {0, 0, 0}};
+    int n = mat.size();
+    int m=mat[0].size();
 
-    cout <<largestSubarraySumMinimized(nums, k);
+    cout << Findrow_with_maximum_1s(mat, n,m);
 
     return 0;
 }
