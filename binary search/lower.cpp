@@ -401,7 +401,7 @@ int Findrow_with_maximum_1s(vector<vector<int>>mat, int n, int m){
 int main() {
 
     
-    vector<vector<int>> mat= {{0, 0, 1}, {0, 1, 1}, {0, 1, 1}};
+    vector<vector<int>> mat= {{0, 0}, {0, 0}, {0, 1, 1}};
     int n = mat.size();
     int m=mat[0].size();
 
