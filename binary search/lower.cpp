@@ -413,14 +413,36 @@ bool Search_ina_2DMatrix(vector<vector<int>> mat,int n,int m, int target){
 
 }
 
+bool Search_in2Dmatrix_II(vector<vector<int>> &mat, int n, int m, int target) {
+
+    for(int i = 0; i < n; i++) {
+        for(int j = 0; j < m; j++) {
+
+            if(mat[i][j] == target) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
 int main() {
 
     int target = 16;
-    vector<vector<int>> mat= {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
-    int n = mat.size();
-    int m=mat[0].size();
 
-    cout << Search_ina_2DMatrix(mat, n,m,target);
+    vector<vector<int>> mat = {
+        {1, 4, 7, 11, 15},
+        {2, 5, 8, 12, 19},
+        {3, 6, 9, 16, 22},
+        {10, 13, 14, 17, 24},
+        {18, 21, 23, 26, 30}
+    };
+
+    int n = mat.size();
+    int m = mat[0].size();
+
+    cout << Search_in2Dmatrix_II(mat, n, m, target);
 
     return 0;
 }
