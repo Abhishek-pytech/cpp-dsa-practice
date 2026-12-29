@@ -398,7 +398,7 @@ int Findrow_with_maximum_1s(vector<vector<int>>mat, int n, int m){
 
 }
 
-int Search_ina_2DMatrix(vector<vector<int>> mat,int n,int m, int target){
+bool Search_ina_2DMatrix(vector<vector<int>> mat,int n,int m, int target){
 
     for(int i=0;i<n;i++){
         for(int j=0;j<m;j++){
@@ -415,7 +415,7 @@ int Search_ina_2DMatrix(vector<vector<int>> mat,int n,int m, int target){
 
 int main() {
 
-    int target = 8;
+    int target = 16;
     vector<vector<int>> mat= {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
     int n = mat.size();
     int m=mat[0].size();
