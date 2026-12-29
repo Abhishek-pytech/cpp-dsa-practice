@@ -398,14 +398,29 @@ int Findrow_with_maximum_1s(vector<vector<int>>mat, int n, int m){
 
 }
 
+int Search_ina_2DMatrix(vector<vector<int>> mat,int n,int m, int target){
+
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            if(mat[i][j]==target){
+                return true;
+            }
+        }
+
+
+    }
+    return false;
+
+}
+
 int main() {
 
-    
-    vector<vector<int>> mat= {{0, 0}, {0, 0}};
+    int target = 8;
+    vector<vector<int>> mat= {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
     int n = mat.size();
     int m=mat[0].size();
 
-    cout << Findrow_with_maximum_1s(mat, n,m);
+    cout << Search_ina_2DMatrix(mat, n,m,target);
 
     return 0;
 }
