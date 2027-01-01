@@ -4,15 +4,13 @@ using namespace std;
 struct Node {
     int data;
     Node* next;
-
-    Node(int x) {
-        data = x;
-        next = nullptr;
-    }
 };
 
 int main() {
-    Node* newNode = new Node(10);
+    Node* newNode = new Node;
 
-    cout<< newNode->data;
+    newNode->data = 10;
+    newNode->next = nullptr;
+
+    cout<<newNode->data;
 }
