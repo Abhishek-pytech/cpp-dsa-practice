@@ -56,6 +56,7 @@ int main() {
     head = insertAtHead(head, 3);
     head = insertAtHead(head, 2);
     head = insertAtHead(head, 1);
+    head = insertAtHead(head, 6);
 
     cout << "Original list: ";
     printList(head);
