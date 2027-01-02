@@ -4,18 +4,19 @@ using namespace std;
 struct Node {
     int data;
     Node* next;
+
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
 };
 
 int main() {
-    Node* newNode = new Node;
-    Node* first=new Node;
-    
 
+    Node* first = new Node(10);
+    Node* second = new Node(20);
 
-    newNode->data = 10;
-    newNode->next = nullptr;
-    first->data=9;
-    first->next=newNode;
+    first->next = second;
 
-    cout<<first->next;
+    cout<< first->next->data;
 }
